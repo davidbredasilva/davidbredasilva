@@ -1,0 +1,331 @@
+<!--
+===========================================
+PROJECT GALLERY WITH HOVER EFFECT
+For Cargo Collective
+===========================================
+
+INSTRUCTIONS:
+1. In Cargo, go to your page and open the code editor (click the </> icon)
+2. Paste this entire code block
+3. Replace the placeholder video/image URLs with your actual media files
+4. Adjust project links (href) to point to your actual project pages
+
+===========================================
+-->
+
+<style>
+/* Project Gallery Styles */
+.project-gallery {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+}
+
+.project-list {
+    list-style: none;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0;
+    padding: 0;
+}
+
+.project-item {
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.project-item:first-child {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.project-link {
+    display: block;
+    padding: 24px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.4s ease;
+}
+
+.project-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    display: inline-block;
+    position: relative;
+}
+
+/* Hover state - fade other items */
+.project-list.is-hovering .project-item:not(.is-active) .project-link {
+    opacity: 0.25;
+}
+
+.project-list.is-hovering .project-item.is-active .project-link {
+    opacity: 1;
+}
+
+/* Project Media (Image/Video that follows cursor) */
+.project-media {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 280px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1000;
+    overflow: hidden;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.project-item.is-active .project-media {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.project-media img,
+.project-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .project-gallery {
+        padding: 60px 24px;
+    }
+    .project-link {
+        padding: 20px 0;
+    }
+    .project-title {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
+    .project-media {
+        width: 280px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-gallery {
+        padding: 40px 16px;
+    }
+    .project-media {
+        width: 220px;
+        height: 160px;
+    }
+}
+</style>
+
+<div class="project-gallery">
+    <ul class="project-list">
+        <!-- PROJECT 1: Tramontana -->
+        <li class="project-item" data-index="0">
+            <a href="/tramontana" class="project-link">
+                <span class="project-title">Tramontana</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your video URL -->
+                <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline></video>
+            </div>
+        </li>
+
+        <!-- PROJECT 2: New Terracotta -->
+        <li class="project-item" data-index="1">
+            <a href="/new-terracotta" class="project-link">
+                <span class="project-title">New Terracotta</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/terracotta/800/600" alt="New Terracotta">
+            </div>
+        </li>
+
+        <!-- PROJECT 3: Oland -->
+        <li class="project-item" data-index="2">
+            <a href="/oland" class="project-link">
+                <span class="project-title">Oland</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your video URL -->
+                <video src="https://www.w3schools.com/html/movie.mp4" muted loop playsinline></video>
+            </div>
+        </li>
+
+        <!-- PROJECT 4: Insane In the Rain -->
+        <li class="project-item" data-index="3">
+            <a href="/insane-in-the-rain" class="project-link">
+                <span class="project-title">Insane In the Rain</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/rain/800/600" alt="Insane In the Rain">
+            </div>
+        </li>
+
+        <!-- PROJECT 5: Other Work -->
+        <li class="project-item" data-index="4">
+            <a href="/other-work" class="project-link">
+                <span class="project-title">Other Work</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/otherwork/800/600" alt="Other Work">
+            </div>
+        </li>
+
+        <!-- PROJECT 6: Songs -->
+        <li class="project-item" data-index="5">
+            <a href="/songs" class="project-link">
+                <span class="project-title">Songs</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your video URL -->
+                <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline></video>
+            </div>
+        </li>
+
+        <!-- PROJECT 7: Kids will be Skeletons -->
+        <li class="project-item" data-index="6">
+            <a href="/kids-will-be-skeletons" class="project-link">
+                <span class="project-title">Kids will be Skeletons</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/skeletons/800/600" alt="Kids will be Skeletons">
+            </div>
+        </li>
+
+        <!-- PROJECT 8: Portraits -->
+        <li class="project-item" data-index="7">
+            <a href="/portraits" class="project-link">
+                <span class="project-title">Portraits</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/portraits/800/600" alt="Portraits">
+            </div>
+        </li>
+
+        <!-- PROJECT 9: Dente x Dente -->
+        <li class="project-item" data-index="8">
+            <a href="/dente-x-dente" class="project-link">
+                <span class="project-title">Dente x Dente</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your video URL -->
+                <video src="https://www.w3schools.com/html/movie.mp4" muted loop playsinline></video>
+            </div>
+        </li>
+
+        <!-- PROJECT 10: Other Projects -->
+        <li class="project-item" data-index="9">
+            <a href="/other-projects" class="project-link">
+                <span class="project-title">Other Projects</span>
+            </a>
+            <div class="project-media">
+                <!-- Replace with your image URL -->
+                <img src="https://picsum.photos/seed/otherprojects/800/600" alt="Other Projects">
+            </div>
+        </li>
+    </ul>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    const projectList = document.querySelector('.project-list');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    const smoothing = 0.15;
+
+    function init() {
+        projectItems.forEach((item) => {
+            const media = item.querySelector('.project-media');
+            const video = media.querySelector('video');
+
+            item.addEventListener('mouseenter', () => {
+                projectList.classList.add('is-hovering');
+                item.classList.add('is-active');
+                if (video) {
+                    video.currentTime = 0;
+                    video.play().catch(() => {});
+                }
+            });
+
+            item.addEventListener('mouseleave', () => {
+                projectList.classList.remove('is-hovering');
+                item.classList.remove('is-active');
+                if (video) {
+                    video.pause();
+                }
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animate() {
+            currentX += (mouseX - currentX) * smoothing;
+            currentY += (mouseY - currentY) * smoothing;
+
+            projectItems.forEach((item) => {
+                const media = item.querySelector('.project-media');
+                if (media) {
+                    media.style.left = currentX + 'px';
+                    media.style.top = currentY + 'px';
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+
+        // Touch support
+        if ('ontouchstart' in window) {
+            projectItems.forEach((item) => {
+                const media = item.querySelector('.project-media');
+                const video = media.querySelector('video');
+
+                item.addEventListener('touchstart', (e) => {
+                    const touch = e.touches[0];
+                    mouseX = touch.clientX;
+                    mouseY = touch.clientY;
+                    currentX = mouseX;
+                    currentY = mouseY;
+                    projectList.classList.add('is-hovering');
+                    item.classList.add('is-active');
+                    if (video) {
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                    }
+                });
+
+                item.addEventListener('touchend', () => {
+                    projectList.classList.remove('is-hovering');
+                    item.classList.remove('is-active');
+                    if (video) video.pause();
+                });
+            });
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
