@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — David Breda Silva</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-name">
+            <a href="index.html">David Breda Silva</a>
+        </div>
+        <nav>
+            <ul class="site-nav">
+                <li><a href="index.html" data-page="work">Work</a></li>
+                <li><a href="about.html" data-page="about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="site-main">
+        <section class="about-section">
+
+            <p class="about-intro">
+                <!-- PLACEHOLDER: replace with a short, memorable opening line -->
+                Fotógrafo e realizador baseado em [cidade].
+            </p>
+
+            <div class="about-bio">
+                <!-- PLACEHOLDER: 2–3 paragraphs about your practice, background, interests -->
+                <p>
+                    David Breda Silva é fotógrafo e realizador com foco em [temas / géneros].
+                    O seu trabalho explora [descreve o teu estilo / abordagem] — projectos que
+                    se movem entre o documental e o ficcional, sempre em busca de [algo].
+                </p>
+                <p>
+                    Nasceu em [cidade], cresceu entre [lugares] e formou-se em [área / escola].
+                    Tem trabalhado com marcas, músicos e instituições culturais, assim como em
+                    projectos pessoais de longo prazo.
+                </p>
+                <p>
+                    Disponível para encomendas de [fotografia editorial / vídeo / direção]
+                    em Portugal e internacionalmente.
+                </p>
+            </div>
+
+            <div class="about-contact">
+                <h2>Contacto</h2>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">
+                            <!-- PLACEHOLDER: replace with your email -->
+                            <a href="mailto:hello@davidbredasilva.com">hello@davidbredasilva.com</a>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="contact-label">Instagram</span>
+                        <span class="contact-value">
+                            <!-- PLACEHOLDER: replace with your Instagram handle and URL -->
+                            <a href="https://instagram.com/" target="_blank" rel="noopener">@davidbredasilva</a>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="contact-label">Vimeo</span>
+                        <span class="contact-value">
+                            <!-- PLACEHOLDER: replace with your Vimeo URL -->
+                            <a href="https://vimeo.com/" target="_blank" rel="noopener">vimeo.com/davidbredasilva</a>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>&copy; <span id="year"></span> David Breda Silva</span>
+        <a href="mailto:hello@davidbredasilva.com">hello@davidbredasilva.com</a>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="script.js"></script>
+</body>
+</html>

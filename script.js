@@ -1,13 +1,41 @@
 /**
- * Project Gallery Hover Effect
- * Creates a cursor-following image/video reveal on project title hover
+ * David Breda Silva — Portfolio scripts
+ *
+ * 1. Project Gallery: cursor-following image/video reveal on hover
+ * 2. Nav: mark the active page link
  */
 
 (function() {
     'use strict';
 
-    // DOM Elements
+    // ──────────────────────────────────────────────────────────────
+    // Active nav link
+    // ──────────────────────────────────────────────────────────────
+    function markActiveNav() {
+        const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+        const pageMap = {
+            'index.html': 'work',
+            '': 'work',
+            'about.html': 'about',
+            'project.html': 'work',
+        };
+        const activePage = pageMap[currentFile];
+
+        document.querySelectorAll('.site-nav a[data-page]').forEach(function(link) {
+            if (link.dataset.page === activePage) {
+                link.classList.add('is-active');
+            }
+        });
+    }
+
+    markActiveNav();
+
+    // ──────────────────────────────────────────────────────────────
+    // Project Gallery hover effect (home page only)
+    // ──────────────────────────────────────────────────────────────
     const projectList = document.querySelector('.project-list');
+    if (!projectList) return; // not on a page with the gallery
+
     const projectItems = document.querySelectorAll('.project-item');
 
     // Mouse position tracking with smooth interpolation
@@ -19,130 +47,94 @@
     // Smoothing factor (0 = no smoothing, 1 = instant)
     const smoothing = 0.15;
 
-    // Active media element
-    let activeMedia = null;
-
     /**
      * Initialize the gallery
      */
     function init() {
-        // Add event listeners to each project item
-        projectItems.forEach((item) => {
+        projectItems.forEach(function(item) {
             const media = item.querySelector('.project-media');
-            const video = media.querySelector('video');
+            const video = media ? media.querySelector('video') : null;
 
-            // Mouse enter
-            item.addEventListener('mouseenter', () => {
+            item.addEventListener('mouseenter', function() {
                 handleMouseEnter(item, video);
             });
 
-            // Mouse leave
-            item.addEventListener('mouseleave', () => {
+            item.addEventListener('mouseleave', function() {
                 handleMouseLeave(item, video);
             });
         });
 
-        // Track mouse movement globally
         document.addEventListener('mousemove', handleMouseMove);
-
-        // Start animation loop
         requestAnimationFrame(animateMedia);
 
-        // Handle touch devices
         if ('ontouchstart' in window) {
             setupTouchSupport();
         }
     }
 
-    /**
-     * Handle mouse entering a project item
-     */
     function handleMouseEnter(item, video) {
         projectList.classList.add('is-hovering');
         item.classList.add('is-active');
-        activeMedia = item.querySelector('.project-media');
 
-        // Play video if present
         if (video) {
             video.currentTime = 0;
-            video.play().catch(() => {
-                // Autoplay may be blocked, that's okay
-            });
+            video.play().catch(function() {});
         }
     }
 
-    /**
-     * Handle mouse leaving a project item
-     */
     function handleMouseLeave(item, video) {
         projectList.classList.remove('is-hovering');
         item.classList.remove('is-active');
-        activeMedia = null;
 
-        // Pause video if present
         if (video) {
             video.pause();
         }
     }
 
-    /**
-     * Handle mouse movement
-     */
     function handleMouseMove(e) {
         mouseX = e.clientX;
         mouseY = e.clientY;
     }
 
-    /**
-     * Animate media position with smooth interpolation
-     */
     function animateMedia() {
-        // Smooth interpolation
         currentX += (mouseX - currentX) * smoothing;
         currentY += (mouseY - currentY) * smoothing;
 
-        // Update all media positions (only the active one is visible)
-        projectItems.forEach((item) => {
+        projectItems.forEach(function(item) {
             const media = item.querySelector('.project-media');
             if (media) {
-                media.style.left = `${currentX}px`;
-                media.style.top = `${currentY}px`;
+                media.style.left = currentX + 'px';
+                media.style.top  = currentY + 'px';
             }
         });
 
         requestAnimationFrame(animateMedia);
     }
 
-    /**
-     * Setup touch support for mobile devices
-     * On mobile, tapping shows the media briefly
-     */
     function setupTouchSupport() {
-        projectItems.forEach((item) => {
+        projectItems.forEach(function(item) {
             const media = item.querySelector('.project-media');
-            const video = media.querySelector('video');
+            const video = media ? media.querySelector('video') : null;
 
-            item.addEventListener('touchstart', (e) => {
-                // Position media at touch point
+            item.addEventListener('touchstart', function(e) {
                 const touch = e.touches[0];
                 mouseX = touch.clientX;
                 mouseY = touch.clientY;
                 currentX = mouseX;
                 currentY = mouseY;
-
                 handleMouseEnter(item, video);
             });
 
-            item.addEventListener('touchend', () => {
+            item.addEventListener('touchend', function() {
                 handleMouseLeave(item, video);
             });
         });
     }
 
-    // Initialize when DOM is ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
     }
+
 })();

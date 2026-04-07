@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projecto — David Breda Silva</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-name">
+            <a href="index.html">David Breda Silva</a>
+        </div>
+        <nav>
+            <ul class="site-nav">
+                <li><a href="index.html" data-page="work">Work</a></li>
+                <li><a href="about.html" data-page="about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="site-main">
+        <article class="project-page">
+
+            <!-- Project header -->
+            <header class="project-page-header">
+                <div class="project-page-meta">
+                    <!-- PLACEHOLDER: replace type and year -->
+                    <span class="project-page-type">Fotografia</span>
+                    <span class="project-page-year">2024</span>
+                </div>
+                <!-- PLACEHOLDER: replace with project title -->
+                <h1 class="project-page-title">Tramontana</h1>
+                <!-- PLACEHOLDER: replace with a short project description (optional, can be removed) -->
+                <p class="project-page-desc">
+                    Uma breve descrição do projecto — o contexto, a ideia, o processo.
+                    Este texto é opcional e pode ser removido se preferires deixar as imagens falarem por si.
+                </p>
+            </header>
+
+            <!-- Image / video grid -->
+            <!-- PLACEHOLDER: replace all src attributes with your actual media files -->
+            <!-- Layout hints:
+                 - Add class "wide" to span full width (2 columns)
+                 - Add class "tall" to use portrait aspect ratio
+                 - Mix orientations for visual rhythm
+            -->
+            <div class="project-grid">
+
+                <div class="project-grid-item wide">
+                    <img src="https://picsum.photos/seed/proj1a/1600/900" alt="">
+                </div>
+
+                <div class="project-grid-item tall">
+                    <img src="https://picsum.photos/seed/proj1b/800/1067" alt="">
+                </div>
+
+                <div class="project-grid-item tall">
+                    <img src="https://picsum.photos/seed/proj1c/800/1067" alt="">
+                </div>
+
+                <div class="project-grid-item">
+                    <img src="https://picsum.photos/seed/proj1d/800/600" alt="">
+                </div>
+
+                <div class="project-grid-item">
+                    <img src="https://picsum.photos/seed/proj1e/800/600" alt="">
+                </div>
+
+                <div class="project-grid-item wide">
+                    <img src="https://picsum.photos/seed/proj1f/1600/900" alt="">
+                </div>
+
+                <div class="project-grid-item">
+                    <img src="https://picsum.photos/seed/proj1g/800/600" alt="">
+                </div>
+
+                <div class="project-grid-item">
+                    <img src="https://picsum.photos/seed/proj1h/800/600" alt="">
+                </div>
+
+            </div>
+
+            <!-- Project navigation -->
+            <!-- PLACEHOLDER: update prev/next project titles and links -->
+            <nav class="project-nav">
+                <a href="project.html?p=other-projects" class="project-nav-link prev">
+                    <span class="project-nav-dir">Anterior</span>
+                    <span class="project-nav-name">Other Projects</span>
+                </a>
+
+                <a href="index.html" class="project-nav-back">Ver todos os trabalhos</a>
+
+                <a href="project.html?p=new-terracotta" class="project-nav-link next">
+                    <span class="project-nav-dir">Próximo</span>
+                    <span class="project-nav-name">New Terracotta</span>
+                </a>
+            </nav>
+
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <span>&copy; <span id="year"></span> David Breda Silva</span>
+        <a href="mailto:hello@davidbredasilva.com">hello@davidbredasilva.com</a>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="script.js"></script>
+</body>
+</html>
