@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="David Breda Silva"
+  description="Photographer and filmmaker based in Madrid. Artistic work and commercial commissions."
+>
+  <main class="min-h-screen flex flex-col justify-end pb-20 pt-32">
+    <div class="container-site">
+
+      <div class="grid-12">
+        <div class="col-span-12 md:col-span-8 lg:col-span-6">
+          <h1 class="font-display text-5xl md:text-6xl text-ink dark:text-paper font-normal mb-8 leading-tight tracking-tight">
+            David Breda Silva
+          </h1>
+          <p class="font-body text-xl text-ink-muted dark:text-ink-light leading-relaxed max-w-reading mb-16">
+            Photographer and filmmaker based in Madrid.
+            Artistic work and commercial commissions.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule pt-8 flex gap-12 md:gap-20">
+        <a
+          href="/work"
+          class="font-body text-sm uppercase tracking-widest text-ink dark:text-paper hover:text-ink-muted dark:hover:text-ink-light transition-colors duration-200"
+        >
+          Work →
+        </a>
+        <a
+          href="/commissions"
+          class="font-body text-sm uppercase tracking-widest text-ink dark:text-paper hover:text-ink-muted dark:hover:text-ink-light transition-colors duration-200"
+        >
+          Commissions →
+        </a>
+      </div>
+
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,381 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Prose from '@components/editorial/Prose.astro';
+---
+<BaseLayout title="Styleguide" description="Design system reference.">
+  <main class="pt-32 pb-32">
+
+    <!-- Header -->
+    <div class="container-site mb-20">
+      <div class="rule pb-6 mb-6 flex justify-between items-baseline">
+        <span class="meta">Design System</span>
+        <span class="meta">Placeholder fonts active — update --font-display / --font-body in global.css</span>
+      </div>
+      <h1 class="font-display text-4xl text-ink dark:text-paper font-normal">
+        Styleguide
+      </h1>
+    </div>
+
+    <!-- ─── PALETTE ──────────────────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="palette-heading">
+      <h2 class="meta mb-8" id="palette-heading">Palette</h2>
+
+      <div class="grid-12 gap-y-4">
+
+        <!-- Paper row -->
+        <div class="col-span-12 md:col-span-4">
+          <div class="h-20 bg-paper-warm border border-ink-rule dark:border-ink-soft mb-2 rounded-none"></div>
+          <p class="meta">paper.warm</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#FAFAF7</p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="h-20 bg-paper border border-ink-rule dark:border-ink-soft mb-2"></div>
+          <p class="meta">paper <span class="normal-case font-body text-ink-muted dark:text-ink-light">(default)</span></p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#F5F4EF</p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          <div class="h-20 bg-paper-cool border border-ink-rule dark:border-ink-soft mb-2"></div>
+          <p class="meta">paper.cool</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#ECEBE5</p>
+        </div>
+
+        <!-- Ink row -->
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink-faint mb-2"></div>
+          <p class="meta">ink.faint</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#EDECEA</p>
+        </div>
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink-rule mb-2"></div>
+          <p class="meta">ink.rule</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#D8D7D2</p>
+        </div>
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink-light mb-2"></div>
+          <p class="meta">ink.light</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#AEADA8</p>
+        </div>
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink-muted mb-2"></div>
+          <p class="meta">ink.muted</p>
+          <p class="font-mono text-xs text-ink-muted dark:text-ink-light">#6B6A65</p>
+        </div>
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink-soft mb-2"></div>
+          <p class="meta">ink.soft</p>
+          <p class="font-mono text-xs text-ink-light">#1C1C1A</p>
+        </div>
+        <div class="col-span-12 md:col-span-2 mt-4">
+          <div class="h-20 bg-ink mb-2"></div>
+          <p class="meta text-paper">ink <span class="normal-case font-body text-ink-light">(default)</span></p>
+          <p class="font-mono text-xs text-ink-light">#111110</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── TYPE SCALE — DISPLAY ─────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="scale-display-heading">
+      <h2 class="meta mb-8" id="scale-display-heading">Type Scale — font-display</h2>
+      <div class="rule pt-8 space-y-10">
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">7xl · 120px</span>
+          <span class="font-display text-7xl text-ink dark:text-paper col-span-10 truncate">Madrid</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">6xl · 88px</span>
+          <span class="font-display text-6xl text-ink dark:text-paper col-span-10 truncate">Tramontana</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">5xl · 64px</span>
+          <span class="font-display text-5xl text-ink dark:text-paper col-span-10">A Series of Portraits</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">4xl · 48px</span>
+          <span class="font-display text-4xl text-ink dark:text-paper col-span-10">Selected Works 2019–2024</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">3xl · 36px</span>
+          <span class="font-display text-3xl text-ink dark:text-paper col-span-10">Documentary Photography</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">2xl · 28px</span>
+          <span class="font-display text-2xl text-ink dark:text-paper col-span-10">The relationship between place and memory</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">xl · 22px</span>
+          <span class="font-display text-xl text-ink dark:text-paper col-span-10">An inquiry into the landscapes of peripheral Europe</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── TYPE SCALE — BODY ────────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="scale-body-heading">
+      <h2 class="meta mb-8" id="scale-body-heading">Type Scale — font-body</h2>
+      <div class="rule pt-8 space-y-8">
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">xl · 22px</span>
+          <span class="font-body text-xl text-ink dark:text-paper col-span-10 leading-relaxed">
+            Photographer and filmmaker based in Madrid, working across documentary, editorial and commercial.
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">lg · 18px</span>
+          <span class="font-body text-lg text-ink dark:text-paper col-span-10 leading-relaxed">
+            The series explores the edges of the city — spaces neither urban nor rural, neither complete nor abandoned.
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">base · 16px</span>
+          <span class="font-body text-base text-ink dark:text-paper col-span-10 leading-relaxed">
+            Shot over three winters across the periphery of Madrid, the work is concerned with what remains
+            after the logic of development has moved on: provisional structures, accidental gardens,
+            the persistence of the vernacular against economic pressure.
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">sm · 14px</span>
+          <span class="font-body text-sm text-ink-muted dark:text-ink-light col-span-10">
+            Work / Commissions / About / Contact
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">xs · 12px</span>
+          <span class="font-body text-xs text-ink-muted dark:text-ink-light col-span-10">
+            Fig. 01 — Cañaveral, Madrid periphery, 2023. Archival pigment print, 40 × 50 cm. Ed. 5 + 2AP.
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-2">2xs · 10px</span>
+          <span class="font-body text-2xs text-ink-muted dark:text-ink-light col-span-10 uppercase tracking-widest">
+            Series · 2019–2023 · Madrid
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── EDITORIAL PATTERNS ───────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="patterns-heading">
+      <h2 class="meta mb-8" id="patterns-heading">Editorial Patterns</h2>
+
+      <!-- Project title block -->
+      <div class="rule pt-10 pb-10 mb-8">
+        <div class="grid-12">
+          <div class="col-span-12 md:col-span-8">
+            <p class="meta mb-4">Series · 2019–2023</p>
+            <h3 class="font-display text-5xl md:text-6xl text-ink dark:text-paper font-normal mb-6">
+              Cañaveral
+            </h3>
+            <p class="font-body text-xl text-ink-muted dark:text-ink-light leading-relaxed max-w-reading">
+              A portrait of Madrid's eastern periphery — the zone where the city becomes
+              provisional, where the logic of development stalls and something else persists.
+            </p>
+          </div>
+          <div class="col-span-12 md:col-span-3 md:col-start-10 flex flex-col justify-end mt-8 md:mt-0">
+            <dl class="space-y-3">
+              <div>
+                <dt class="meta">Medium</dt>
+                <dd class="font-body text-sm text-ink dark:text-paper">35mm Film</dd>
+              </div>
+              <div>
+                <dt class="meta">Format</dt>
+                <dd class="font-body text-sm text-ink dark:text-paper">20 prints, Ed. 5</dd>
+              </div>
+              <div>
+                <dt class="meta">Exhibited</dt>
+                <dd class="font-body text-sm text-ink dark:text-paper">La Casa Encendida, 2024</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caption pattern -->
+      <div class="rule pt-10 pb-10 mb-8">
+        <div class="grid-12">
+          <div class="col-span-12 md:col-span-6">
+            <div class="bg-ink-faint dark:bg-ink-soft aspect-[4/3] mb-3 flex items-center justify-center">
+              <span class="meta">Image placeholder</span>
+            </div>
+            <p class="caption">
+              Fig. 01 — Cañaveral, eastern periphery, Madrid, 2022.
+              Archival pigment print, 40 × 50 cm.
+            </p>
+          </div>
+          <div class="col-span-12 md:col-span-6">
+            <div class="bg-ink-faint dark:bg-ink-soft aspect-[4/3] mb-3 flex items-center justify-center">
+              <span class="meta">Image placeholder</span>
+            </div>
+            <p class="caption">
+              Fig. 02 — Vallecas, 2021. Archival pigment print, 30 × 40 cm. AP.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation / index pattern -->
+      <div class="rule pt-10">
+        <ul class="divide-y divide-ink-rule dark:divide-ink-soft">
+          {['Cañaveral', 'Tramontana', 'Interior Norte', 'Las Afueras'].map((title, i) => (
+            <li>
+              <a
+                href="#"
+                class="group flex justify-between items-baseline py-4 hover:text-ink-muted dark:hover:text-ink-light transition-colors duration-200"
+              >
+                <span class="font-display text-2xl text-ink dark:text-paper font-normal group-hover:opacity-60 transition-opacity">{title}</span>
+                <span class="meta">{2020 + i}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── PROSE COMPONENT ──────────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="prose-heading">
+      <h2 class="meta mb-8" id="prose-heading">Prose — editorial long-form</h2>
+      <div class="rule pt-10">
+        <Prose>
+          <h2>On working in peripheral spaces</h2>
+          <p>
+            The periphery is not the edge of the city — it is the city's underside, the part that
+            the city does not wish to see. In Madrid, this zone is vast: a ring of provisional
+            construction, interrupted plans, and residual landscape that extends from Vallecas to
+            Cañaveral, from Fuencarral to Vicálvaro.
+          </p>
+          <p>
+            I began photographing here in 2019, not with a defined subject in mind but with a sense
+            that something important was visible here, something that the city's self-image actively
+            suppressed. The images accumulated slowly, over three winters, shot on 35mm in available
+            light, mostly at the hour before dusk when the quality of the light becomes, briefly,
+            extraordinary.
+          </p>
+          <blockquote>
+            <p>
+              Photography is not documentation. It is the decision, made at a particular moment,
+              that this rather than that deserves attention.
+            </p>
+          </blockquote>
+          <p>
+            The series is not narrative in any conventional sense. There are no people. The
+            structures appear without context or caption. The viewer must bring their own reading.
+            That demand — for active participation rather than passive consumption — is, I think,
+            one of the things that still makes photography interesting.
+          </p>
+          <h3>Process</h3>
+          <p>
+            All images are shot on Kodak Portra 400 or Ilford HP5, developed and scanned in Madrid.
+            Prints are made by hand at 40 × 50 cm on Hahnemühle Photo Rag, in editions of five
+            plus two artist's proofs.
+          </p>
+        </Prose>
+      </div>
+    </section>
+
+    <!-- ─── 12-COLUMN GRID ───────────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="grid-heading">
+      <h2 class="meta mb-8" id="grid-heading">12-Column Grid</h2>
+      <div class="rule pt-8">
+        <div class="grid-12 mb-2">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div class="bg-ink-faint dark:bg-ink-soft h-12 flex items-center justify-center">
+              <span class="font-mono text-2xs text-ink-muted dark:text-ink-light">{i + 1}</span>
+            </div>
+          ))}
+        </div>
+        <div class="grid-12 mt-4 gap-y-2">
+          <div class="col-span-12 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">12 / container max 1440px</span>
+          </div>
+          <div class="col-span-8 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">8 / content max 1200px</span>
+          </div>
+          <div class="col-span-6 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">6</span>
+          </div>
+          <div class="col-span-4 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">4</span>
+          </div>
+          <div class="col-span-3 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">3</span>
+          </div>
+          <div class="col-span-5 col-start-8 bg-ink-faint dark:bg-ink-soft h-8 flex items-center px-3">
+            <span class="meta">5, offset 7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── UTILITIES ────────────────────────────────────────── -->
+    <section class="container-site mb-24" aria-labelledby="utilities-heading">
+      <h2 class="meta mb-8" id="utilities-heading">Utilities</h2>
+      <div class="rule pt-8 space-y-8">
+
+        <div class="grid-12 items-center">
+          <span class="meta col-span-3">meta / label</span>
+          <span class="meta col-span-9">Series · 2019–2023 · Madrid · 35mm</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-center">
+          <span class="meta col-span-3">caption</span>
+          <span class="caption col-span-9">Fig. 01 — Cañaveral, Madrid, 2022. Archival pigment print, 40 × 50 cm. Edition of 5.</span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-center">
+          <span class="meta col-span-3">accent / CSS var</span>
+          <span class="col-span-9 font-body text-sm" style="color: var(--accent)">
+            --accent: #111110 (default) → override per-project with inline style
+          </span>
+        </div>
+        <div class="rule"></div>
+
+        <div class="grid-12 items-baseline">
+          <span class="meta col-span-3">rule</span>
+          <div class="col-span-9 rule pt-4">
+            <span class="meta">1px border-ink-rule / dark:border-ink-soft</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── DARK MODE NOTE ────────────────────────────────────── -->
+    <div class="container-site">
+      <div class="rule pt-6">
+        <p class="meta">
+          Dark mode toggle → footer ↓ &nbsp;|&nbsp; Persisted to localStorage &nbsp;|&nbsp;
+          Respects prefers-color-scheme on first visit
+        </p>
+      </div>
+    </div>
+
+  </main>
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import '@styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  lang?: string;
+  bodyClass?: string;
+}
+
+const {
+  title = 'David Breda Silva',
+  description = 'Photographer and filmmaker based in Madrid.',
+  ogImage,
+  lang = 'en',
+  bodyClass = '',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://davidbredasilva.com');
+const pageTitle = title === 'David Breda Silva' ? title : `${title} — David Breda Silva`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonicalURL} />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:type" content="website" />
+  {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!--
+    Font loading — paste embed code from foundry here.
+    Then update --font-display / --font-body in src/styles/global.css.
+  -->
+</head>
+<body class={bodyClass}>
+
+  <!-- Dark mode: apply before paint to prevent flash -->
+  <script is:inline>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="container-site flex items-baseline justify-between py-5">
+      <a
+        href="/"
+        class="font-display text-sm tracking-tight text-ink dark:text-paper hover:opacity-50 transition-opacity duration-200"
+      >
+        David Breda Silva
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="flex gap-8">
+          <li>
+            <a href="/work" class="meta hover:text-ink dark:hover:text-paper transition-colors duration-200">
+              Work
+            </a>
+          </li>
+          <li>
+            <a href="/commissions" class="meta hover:text-ink dark:hover:text-paper transition-colors duration-200">
+              Commissions
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="meta hover:text-ink dark:hover:text-paper transition-colors duration-200">
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="mt-32 pb-10">
+    <div class="container-site rule pt-6 flex justify-between items-baseline">
+      <p class="meta">© {new Date().getFullYear()} David Breda Silva. Madrid.</p>
+      <button
+        id="theme-toggle"
+        class="meta hover:text-ink dark:hover:text-paper transition-colors duration-200 cursor-pointer"
+        aria-label="Toggle colour mode"
+      >
+        <span class="dark:hidden">Dark</span>
+        <span class="hidden dark:inline">Light</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>

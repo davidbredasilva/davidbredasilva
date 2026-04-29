@@ -1,0 +1,42 @@
+---
+type Width = 'reading' | 'content' | 'full';
+
+interface Props {
+  class?: string;
+  width?: Width;
+  as?: 'div' | 'article' | 'section';
+}
+
+const {
+  class: className = '',
+  width = 'reading' as Width,
+  as: Tag = 'div',
+} = Astro.props;
+
+const widthClass =
+  width === 'content' ? 'max-w-content'
+  : width === 'full'  ? 'w-full'
+  :                     'max-w-reading';
+---
+<Tag
+  class:list={[
+    'prose',
+    'font-body',
+    'text-ink dark:text-paper',
+    'prose-headings:font-display prose-headings:font-normal',
+    'prose-headings:text-ink dark:prose-headings:text-paper',
+    'prose-p:text-ink dark:prose-p:text-paper',
+    'prose-a:text-ink dark:prose-a:text-paper',
+    'prose-a:underline prose-a:underline-offset-4 prose-a:decoration-1',
+    'prose-a:hover:opacity-50 prose-a:transition-opacity',
+    'prose-blockquote:border-l prose-blockquote:border-ink-rule dark:prose-blockquote:border-ink-soft',
+    'prose-blockquote:not-italic prose-blockquote:font-normal',
+    'prose-hr:border-ink-rule dark:prose-hr:border-ink-soft',
+    'prose-strong:font-medium',
+    'prose-img:my-0',
+    widthClass,
+    className,
+  ]}
+>
+  <slot />
+</Tag>
